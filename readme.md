@@ -1,253 +1,222 @@
 # Pizza Legends – JavaScript RPG Demo
 
-A small **Zelda-like 2D RPG demo** built with **vanilla JavaScript** and HTML5 Canvas.
+A browser-based, top-down, 2D role-playing game prototype built with **vanilla JavaScript**, **HTML5 Canvas**, and CSS.
 
-This project demonstrates the core architecture of a simple RPG engine including:
+This portfolio learning project explores the architecture of a traditional RPG: grid-based exploration, character animation, scripted interactions, dialogue, turn-based battles, and persistent game state. It is based on the Pizza Legends JavaScript RPG learning project rather than presented as an original commercial game.
 
-* tile-based movement
-* NPC interaction
-* cutscenes
-* dialogue system
-* turn-based battles
-* map transitions
-* save/load system
+![Pizza Legends title screen with New Game and Continue Game options](https://github.com/eugeny11/PIZZA_RPG_JS/blob/main/images/img_1.jpg)
 
-The goal of this project was to explore **game engine architecture in JavaScript**, focusing on object-oriented design, event systems, and real-time game loops.
-
-![Gameplay Screenshot](https://github.com/eugeny11/PIZZA_RPG_JS/blob/main/images/img_1.jpg)
-
----
-
-# Features
+## Features
 
 ### Overworld Exploration
 
-The player can move freely across tile-based maps and interact with the environment.
+The player explores tile-based environments, interacts with characters, and encounters scripted events.
 
-![Dialogue](https://github.com/eugeny11/PIZZA_RPG_JS/blob/main/images/img_3.jpg)
+![Overworld exploration in the kitchen, with the player HUD and NPCs](https://github.com/eugeny11/PIZZA_RPG_JS/blob/main/images/img_2.jpg)
 
-Key features:
+The overworld system includes:
 
-* grid-based movement system
-* collision detection
-* NPC interactions
-* camera following system
-* layered tile rendering
+- Grid-based movement and directional sprite animations.
+- Collision checks against map walls, occupied positions, and intended character positions.
+- NPC behavior sequences and environment interactions.
+- A player-centered camera and layered map rendering.
+- A HUD displaying character and team information.
 
----
+### Dialogue and Cutscenes
 
-### Dialogue System
+NPC interactions and map triggers can initiate scripted sequences of dialogue, character movement, battles, and story progression.
 
-NPCs can trigger dialogue sequences and story events.
+![NPC dialogue and a scripted encounter on the street](https://github.com/eugeny11/PIZZA_RPG_JS/blob/main/images/img_3.jpg)
 
-The dialogue system supports:
+The event system supports:
 
-* text messages
-* character facing logic
-* conditional events
-* story flags
-
-![Gameplay Screenshot](https://github.com/eugeny11/PIZZA_RPG_JS/blob/main/images/img_2.jpg)
-
----
+- Gradually revealed text messages.
+- Character movement and facing logic.
+- Sequential cutscene execution.
+- Conditional dialogue using story flags.
+- Interaction and footstep triggers.
 
 ### Turn-Based Battle System
 
-The game includes a simple turn-based combat system.
+The game includes a separate turn-based combat interface, where the player's pizza team encounters opposing combatants.
 
-![Battle](https://github.com/eugeny11/PIZZA_RPG_JS/blob/main/images/img_4.jpg)
+![Turn-based battle featuring the player and opposing pizza combatants](https://github.com/eugeny11/PIZZA_RPG_JS/blob/main/images/img_4.jpg)
 
-Battle features:
+Battle features include:
 
-* enemy encounters
-* action selection
-* health and status tracking
-* event-driven battle logic
-
----
+- Turn management and action selection.
+- Health, experience, level, and status tracking.
+- Damage, recovery, status effects, and battle animations.
+- Consumable items and combatant replacement.
+- Victory detection and updates to player progress.
 
 ### Map Transitions
 
-Players can move between different locations seamlessly.
+Players can move between interconnected locations, including outdoor streets and indoor environments. Map-specific data defines characters, collision boundaries, and event triggers.
 
-![Map Transition](https://github.com/eugeny11/PIZZA_RPG_JS/blob/main/images/img_5.jpg)
+![Outdoor map with buildings and NPCs](https://github.com/eugeny11/PIZZA_RPG_JS/blob/main/images/img_5.jpg)
 
-The map system supports:
+Transition functionality includes:
 
-* dynamic map loading
-* spawn position control
-* cutscene triggers
-* layered rendering
+- Loading map configurations and their image layers.
+- Setting the player's entry position and direction.
+- Mounting map-specific game objects.
+- Scripted scene transitions with fade effects.
 
-![Gameplay Screenshot](https://github.com/eugeny11/PIZZA_RPG_JS/blob/main/images/img_6.jpg)
+![Indoor restaurant environment with characters and layered scenery](https://github.com/eugeny11/PIZZA_RPG_JS/blob/main/images/img_6.jpg)
 
----
+### Save and Load System
 
-### Save & Load System
-
-Game progress is stored in **LocalStorage**, allowing the player to continue where they left off.
+Game progress is saved locally in the browser using the **LocalStorage API**. The title screen offers a Continue Game option when a save file is available.
 
 Saved data includes:
 
-* current map
-* player position
-* player direction
-* story progress flags
+- Current map, player position, and facing direction.
+- Collected pizzas, active team lineup, and character progression.
+- Inventory items.
+- Story progress flags.
 
----
+The project also includes a pause menu, team management, and a basic pizza creation system.
 
-# Technical Architecture
-
-The project is structured around several core systems:
+## Technical Architecture
 
 ### Game Loop
 
-A **fixed timestep game loop** ensures consistent updates regardless of frame rate.
+The overworld uses `requestAnimationFrame` and a time accumulator to schedule game-loop steps with a target rate of 60 updates per second.
 
-Key responsibilities:
+The loop is responsible for:
 
-* updating game objects
-* processing player input
-* rendering the scene
+- Processing directional input.
+- Updating game objects and movement.
+- Clearing and redrawing the canvas.
+- Rendering map layers and animated sprites.
+- Suspending and resuming overworld updates when the pause menu is used.
 
----
+### Game Objects and Sprites
 
-### Game Objects
+The object-oriented design separates shared game-object behavior from specific object types.
 
-All interactive elements inherit from a base `GameObject` class.
+- `GameObject` defines shared position, direction, sprite, and behavior-sequence properties.
+- `Person` extends the base class with movement, interaction, and animation behavior for the player and NPCs.
+- `PizzaStone` extends the base class with a story-dependent crafting interaction.
+- `Sprite` manages image loading, animation frames, and drawing relative to the camera.
 
-Examples:
+### Event-Driven Interactions
 
-* Player
-* NPCs
-* Map objects
+`OverworldEvent` coordinates scripted movement, dialogue, battles, map changes, and story-state updates. Promise-based event completion allows cutscenes to execute in sequence.
 
-Each object handles its own:
+Custom DOM events signal completed movement, completed standing behaviors, and changes to player state. This connects the event, character, and UI systems.
 
-* update logic
-* sprite rendering
-* behavior events
+### Battle Architecture
 
----
+The battle subsystem is separated into dedicated classes for combatants, battle events, team display, action and replacement menus, animations, and turn coordination.
 
-### Event System
+`TurnCycle` manages the transition between player and enemy turns, while `BattleEvent` executes individual actions and their state changes.
 
-The engine uses an **event-driven architecture** for interactions.
-
-Events include:
-
-* dialogue
-* battles
-* map changes
-* story progression
-
----
+Game content, including available pizzas, actions, and enemies, is defined separately from the main battle classes.
 
 ### Rendering Pipeline
 
-The rendering order ensures proper depth sorting.
+The overworld combines HTML5 Canvas rendering with DOM-based menus, messages, and HUD components.
 
-1. Lower map layer
-2. Game objects
-3. Upper map layer
+The canvas draws:
 
-Objects are sorted by **Y-position** to simulate depth.
+1. Lower map image layer.
+2. Game-object sprites.
+3. Upper map image layer.
 
----
+Objects are updated in Y-coordinate order, while the separate lower and upper map layers provide visual layering around characters.
 
-# Technologies Used
+## Technologies
 
-* JavaScript (ES6)
-* HTML5 Canvas
-* CSS
-* LocalStorage API
+- JavaScript (ES6+ classes, Promises, async/await, DOM events)
+- HTML5 Canvas
+- HTML and CSS
+- LocalStorage API
+- Browser-native animation and input APIs
 
-No external libraries or frameworks were used.
+No external JavaScript framework or game engine is required. The interface uses a web font loaded from Google Fonts.
 
----
+## Project Structure
 
-# Project Structure
-
-Example structure of the project:
-
-```
-/images
-/maps
-/scripts
-   Battle.js
-   Overworld.js
-   OverworldMap.js
-   GameObject.js
-   Person.js
-   Progress.js
-index.html
-README.md
-```
-
----
-
-# Running the Project
-
-To run the project locally:
-
-### 1. Clone the repository
-
-```
-git clone https://github.com/yourusername/pizza-legends.git
+```text
+index.html          Game entry point and script loading
+init.js             Application initialization
+Overworld.js        Game loop, input integration, and map management
+OverworldMap.js     Map configurations, collisions, and cutscene triggers
+OverworldEvent.js   Scripted event execution
+GameObject.js       Base game object class
+Person.js           Player and NPC movement
+PizzaStone.js       Interactive crafting object
+Sprite.js           Sprite animation and rendering
+DirectionInput.js   Directional keyboard input
+KeyboardMenu.js     Reusable selection menus
+TextMessage.js      Dialogue interface
+RevealingText.js    Progressive text rendering
+SceneTransition.js  Map transition effects
+TitleScreen.js      New Game and Continue Game screen
+PauseMenu.js        Pause and save interface
+CraftingMenu.js     Pizza creation menu
+Progress.js         Save/load functionality
+Hud.js              Player status display
+Battle/             Combatants, actions, menus, and turn cycle
+Content/            Pizza, action, and enemy definitions
+State/              Player state and team lineup
+images/             Map artwork, sprites, and screenshots
+styles/             Game and interface styles
 ```
 
-### 2. Run a local server
+## Running the Project
 
-Example using Node:
+Clone the repository:
 
-```
-npx serve
-```
-
-Then open:
-
-```
-http://localhost:3000
+```bash
+git clone https://github.com/eugeny11/PIZZA_RPG_JS.git
+cd PIZZA_RPG_JS
 ```
 
----
+Serve the project from a local static web server, for example VS Code Live Server or:
 
-# Learning Goals
+```bash
+npx serve .
+```
 
-This project was created to explore:
+Open the local address displayed by the server. No build process is required for the game itself.
 
-* game architecture in JavaScript
-* canvas rendering
-* event-driven systems
-* object-oriented game design
+### Controls
 
-It serves as a **practice project and technical prototype**, not a full game.
+| Control | Action |
+| --- | --- |
+| Arrow keys or WASD | Move the player |
+| Enter | Interact with the object or NPC in front of the player; advance dialogue |
+| Escape | Open or close the pause menu |
+| Up/down arrow keys | Navigate menu options |
 
----
+The demo is primarily designed for desktop browsers. Basic touch controls and viewport scaling are present, but mobile and tablet usage is not fully refined.
 
-# Future Improvements
+## Learning Goals and Project Status
 
-Possible extensions:
+This learning prototype demonstrates:
 
-* larger world maps
-* inventory system
-* skill trees
-* enemy AI
-* sound and music
-* save slots
+- Game-loop design and canvas rendering.
+- Object-oriented JavaScript and class inheritance.
+- Event-driven programming and asynchronous sequences.
+- State management across gameplay and UI systems.
+- Separation of game content from runtime behavior.
+- Browser-based persistence and keyboard input.
 
----
+Possible extensions include additional locations, more advanced inventory and character progression, expanded opponent behavior, audio, and multiple save slots.
 
-# Author
+The project is a technical demonstration, not a finished commercial game.
 
-Created by **Eugeny Iakovlev**
+## Author and Credits
 
-Important: the current demo is primarily optimized for desktop viewing. Mobile and tablet support is still in progress and will require additional refinement. For the best experience, please open the demo on a desktop or laptop browser.
+Portfolio implementation and presentation: **Eugeny Iakovlev**.
 
-Portfolio
-[https://nemeton-webportals.co.rs/portfolio/](https://nemeton-webportals.co.rs/portfolio/)
+Original Pizza Legends concept and JavaScript RPG tutorial series: [Drew Conley – Pizza Legends RPG](https://www.coopmode.dev/series/pizza-legends-rpg).
 
-GitHub
-[https://github.com/eugeny11](https://github.com/eugeny11)
+The original game concept and tutorial artwork are not presented as independently authored assets.
 
----
+Portfolio: [nemeton-webportals.co.rs/portfolio/](https://nemeton-webportals.co.rs/portfolio/)
+
+GitHub: [github.com/eugeny11](https://github.com/eugeny11)
