@@ -4,7 +4,7 @@ A browser-based, top-down, 2D role-playing game prototype built with **vanilla J
 
 This portfolio learning project explores the architecture of a traditional RPG: grid-based exploration, character animation, scripted interactions, dialogue, turn-based battles, and persistent game state. It is based on the Pizza Legends JavaScript RPG learning project rather than presented as an original commercial game.
 
-![Pizza Legends title screen with New Game and Continue Game options](https://github.com/eugeny11/PIZZA_RPG_JS/blob/main/images/img_1.jpg)
+![Pizza Legends title screen with New Game and Continue Game options](https://github.com/eugeny11/javascript-rpg-engine-demo/blob/main/images/img_1.jpg)
 
 ## Features
 
@@ -12,7 +12,7 @@ This portfolio learning project explores the architecture of a traditional RPG: 
 
 The player explores tile-based environments, interacts with characters, and encounters scripted events.
 
-![Overworld exploration in the kitchen, with the player HUD and NPCs](https://github.com/eugeny11/PIZZA_RPG_JS/blob/main/images/img_2.jpg)
+![Overworld exploration in the kitchen, with the player HUD and NPCs](https://github.com/eugeny11/javascript-rpg-engine-demo/blob/main/images/img_2.jpg)
 
 The overworld system includes:
 
@@ -26,7 +26,7 @@ The overworld system includes:
 
 NPC interactions and map triggers can initiate scripted sequences of dialogue, character movement, battles, and story progression.
 
-![NPC dialogue and a scripted encounter on the street](https://github.com/eugeny11/PIZZA_RPG_JS/blob/main/images/img_3.jpg)
+![NPC dialogue and a scripted encounter on the street](https://github.com/eugeny11/javascript-rpg-engine-demo/blob/main/images/img_3.jpg)
 
 The event system supports:
 
@@ -40,7 +40,7 @@ The event system supports:
 
 The game includes a separate turn-based combat interface, where the player's pizza team encounters opposing combatants.
 
-![Turn-based battle featuring the player and opposing pizza combatants](https://github.com/eugeny11/PIZZA_RPG_JS/blob/main/images/img_4.jpg)
+![Turn-based battle featuring the player and opposing pizza combatants](https://github.com/eugeny11/javascript-rpg-engine-demo/blob/main/images/img_4.jpg)
 
 Battle features include:
 
@@ -54,7 +54,7 @@ Battle features include:
 
 Players can move between interconnected locations, including outdoor streets and indoor environments. Map-specific data defines characters, collision boundaries, and event triggers.
 
-![Outdoor map with buildings and NPCs](https://github.com/eugeny11/PIZZA_RPG_JS/blob/main/images/img_5.jpg)
+![Outdoor map with buildings and NPCs](https://github.com/eugeny11/javascript-rpg-engine-demo/blob/main/images/img_5.jpg)
 
 Transition functionality includes:
 
@@ -63,7 +63,7 @@ Transition functionality includes:
 - Mounting map-specific game objects.
 - Scripted scene transitions with fade effects.
 
-![Indoor restaurant environment with characters and layered scenery](https://github.com/eugeny11/PIZZA_RPG_JS/blob/main/images/img_6.jpg)
+![Indoor restaurant environment with characters and layered scenery](https://github.com/eugeny11/javascript-rpg-engine-demo/blob/main/images/img_6.jpg)
 
 ### Save and Load System
 
@@ -171,8 +171,8 @@ styles/             Game and interface styles
 Clone the repository:
 
 ```bash
-git clone https://github.com/eugeny11/PIZZA_RPG_JS.git
-cd PIZZA_RPG_JS
+git clone https://github.com/eugeny11/javascript-rpg-engine-demo.git
+cd javascript-rpg-engine-demo
 ```
 
 Serve the project from a local static web server, for example VS Code Live Server or:
